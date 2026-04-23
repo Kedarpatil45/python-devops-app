@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DevOps App</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+        }
+        button {
+            padding: 10px 20px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🚀 DevOps Python App</h1>
+    <p id="msg">Click button to test backend</p>
+
+    <button onclick="loadData()">Click Me</button>
+
+    <script>
+        function loadData() {
+            fetch('/api')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("msg").innerHTML = data.message;
+            });
+        }
+    </script>
+</body>
+</html>
